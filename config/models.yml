@@ -1,7 +1,8 @@
 # Model roles delivered to OMP as a global overlay via PI_CONFIG_FILES.
 # OMP owns its own ~/.omp/agent/config.yml (runtime-writable); this overlay
-# only sets modelRoles + cycleOrder and wins over that file
+# only sets modelRoles + cycleOrder + modelPresets and wins over that file
 # (precedence: runtime > overlay > project > global > default).
+# Switch setups per run with `omp --preset <name>` (e.g. `omp --preset work`); in-session `/modelpreset switch` cannot override roles this overlay sets.
 # ============================================================
 # Alternatives (commented out — uncomment ONE and comment/replace
 # the active `modelRoles` + `cycleOrder` block above).
@@ -22,6 +23,22 @@ cycleOrder:
   - default
   - smol
   - slow
+
+# --- Preset: work (Anthropic subscription, Claude 5-5) ---
+# Launch with `omp --preset work` (runtime override; beats this overlay's modelRoles).
+# Prices per 1M tokens: Input / Output / Cached Read / Cached Write (catalog, `omp models anthropic --json`).
+# default  Claude Sonnet 5.5   $2.00 / $10.00 / $0.10 / $2.50   daily coding workhorse
+# smol     Claude Haiku 5.5    $0.10 / $0.50  / $0.01 / $0.125  cheap light turns (100K context)
+# slow     Claude Opus 5.5     $4.00 / $20.00 / $0.20 / $5.00   deep reasoning, high effort
+# plan     Claude Opus 5.5     $4.00 / $20.00 / $0.20 / $5.00   architectural planning
+modelPresets:
+  work:
+    modelRoles:
+      default: anthropic/claude-sonnet-5-5
+      smol: anthropic/claude-haiku-5-5
+      slow: anthropic/claude-opus-5-5:high
+      plan: anthropic/claude-opus-5-5
+    defaultThinkingLevel: medium
 
 # --- Alternative: Latest available OpenCode Go models ---
 # default  Kimi K2.7 Code      $0.95 / $4.00 / $0.19          code-specific workhorse

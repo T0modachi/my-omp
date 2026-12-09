@@ -30,7 +30,7 @@ outputs = { self, my-omp, ... }@inputs: {
 - `module/default.nix` - Home Manager module.
 - `config/` - OMP config files (`models.yml`, `mcp.json`, `RULES.md`).
 
-Model roles (`models.yml`) are injected as a read-only overlay via the `PI_CONFIG_FILES` environment variable, so they always win over OMP's own config. `~/.omp/agent/config.yml` is owned by OMP itself (runtime-writable, never reset by Home Manager). Managed files use `force = true`: the repo always wins over manual edits.
+Model roles (`models.yml`) are injected as a read-only overlay via the `PI_CONFIG_FILES` environment variable, so they always win over OMP's own config. `~/.omp/agent/config.yml` is owned by OMP itself (runtime-writable, never reset by Home Manager). The overlay also defines model presets: bare `omp` uses the personal opencode-go roles, `omp --preset work` uses the Anthropic Claude 5-5 roles (requires `/login anthropic`). Managed files use `force = true`: the repo always wins over manual edits.
 - `lsp.nix` - LSP/DAP/linter packages for OMP integration.
 
 ## Skills & MCPs
