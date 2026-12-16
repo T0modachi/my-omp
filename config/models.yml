@@ -1,37 +1,41 @@
 # Model roles delivered to OMP as a global overlay via PI_CONFIG_FILES.
 # OMP owns its own ~/.omp/agent/config.yml (runtime-writable); this overlay
-# only sets modelRoles + cycleOrder + modelPresets and wins over that file
-# (precedence: runtime > overlay > project > global > default).
-# Switch setups per run with `omp --preset <name>` (e.g. `omp --preset work`); in-session `/modelpreset switch` cannot override roles this overlay sets.
+# only sets modelPresets + modelPreset + cycleOrder.
+# NEVER set top-level `modelRoles` here: a --config/PI_CONFIG_FILES overlay beats
+# any preset's roles (even `omp --preset work`), so the roles live in presets.
+# Bare `omp` starts on `modelPreset`; switch per run with `omp --preset <name>`
+# (e.g. `omp --preset work`) or in-session with `/modelpreset switch <name>`.
 # ============================================================
-# Alternatives (commented out — uncomment ONE and comment/replace
-# the active `modelRoles` + `cycleOrder` block above).
+# Alternatives (commented out — copy the roles of ONE into the `personal`
+# preset below, replacing its `modelRoles`).
 # Prices are per 1M tokens: Input / Output / Cached Read / Cached Write.
 # Slug format: opencode-go/<model> (matches opencode.ai provider slugs).
 # Source: https://opencode.ai/docs/go (pricing as of 2026-11-07).
 # ============================================================
 
-# --- Active: Best results/price ratio (balanced) ---
+# --- Preset: personal (default; Best results/price ratio, balanced) ---
 # default  Kimi K2.7 Code      $0.95 / $4.00 / $0.19          code-specific workhorse
 # smol     MiMo-V2.6-Flash     $0.14 / $0.28 / $0.0028        cheapest capable light turns
 # slow     Qwen3.7 Plus        $0.40 / $1.60 / $0.04 / $0.50  deep reasoning without paying Max
-modelRoles:
-  default: opencode-go/kimi-k2.7-code
-  smol: opencode-go/mimo-v2.6-flash
-  slow: opencode-go/qwen3.7-plus
+modelPreset: personal
 cycleOrder:
   - default
   - smol
   - slow
+modelPresets:
+  personal:
+    modelRoles:
+      default: opencode-go/kimi-k2.7-code
+      smol: opencode-go/mimo-v2.6-flash
+      slow: opencode-go/qwen3.7-plus
 
 # --- Preset: work (Anthropic subscription, Claude 5-5) ---
-# Launch with `omp --preset work` (runtime override; beats this overlay's modelRoles).
+# Launch with `omp --preset work` (runtime override; beats `modelPreset`).
 # Prices per 1M tokens: Input / Output / Cached Read / Cached Write (catalog, `omp models anthropic --json`).
 # default  Claude Sonnet 5.5   $2.00 / $10.00 / $0.10 / $2.50   daily coding workhorse
 # smol     Claude Haiku 5.5    $0.10 / $0.50  / $0.01 / $0.125  cheap light turns (100K context)
 # slow     Claude Opus 5.5     $4.00 / $20.00 / $0.20 / $5.00   deep reasoning, high effort
 # plan     Claude Opus 5.5     $4.00 / $20.00 / $0.20 / $5.00   architectural planning
-modelPresets:
   work:
     modelRoles:
       default: anthropic/claude-sonnet-5-5
