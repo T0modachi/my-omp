@@ -10,13 +10,13 @@
 # preset below, replacing its `modelRoles`).
 # Prices are per 1M tokens: Input / Output / Cached Read / Cached Write.
 # Slug format: opencode-go/<model> (matches opencode.ai provider slugs).
-# Source: https://opencode.ai/docs/go (pricing as of 2026-11-07).
+# Source: https://opencode.ai/console/go (pricing as of 2026-12-27).
 # ============================================================
 
-# --- Preset: personal (default; Best results/price ratio, balanced) ---
-# default  Kimi K2.7 Code      $0.95 / $4.00 / $0.19          code-specific workhorse
-# smol     MiMo-V2.6-Flash     $0.14 / $0.28 / $0.0028        cheapest capable light turns
-# slow     Qwen3.7 Plus        $0.40 / $1.60 / $0.04 / $0.50  deep reasoning without paying Max
+# --- Preset: personal (default; Results first - best ADEQUATE model for each role) ---
+# default  Kimi K3.1 Pro         $2.00 / $10.00 / $0.20 / $2.00  best code-specialised model
+# smol     GLM-5.3-Flash         $0.15 / $0.50 / $0.03           fast and capable for short turns
+# slow     Qwen3.8 Max           $2.00 / $6.00 / $0.25 / $2.50   latest deep-reasoning flagship
 modelPreset: personal
 cycleOrder:
   - default
@@ -25,9 +25,9 @@ cycleOrder:
 modelPresets:
   personal:
     modelRoles:
-      default: opencode-go/kimi-k2.7-code
-      smol: opencode-go/mimo-v2.6-flash
-      slow: opencode-go/qwen3.7-plus
+      default: opencode-go/kimi-k3.1-pro
+      smol: opencode-go/glm-5.3-flash
+      slow: opencode-go/qwen3.8-max
 
 # --- Preset: work (Anthropic subscription, Claude 5-5) ---
 # Launch with `omp --preset work` (runtime override; beats `modelPreset`).
@@ -44,14 +44,14 @@ modelPresets:
       plan: anthropic/claude-opus-5-5
     defaultThinkingLevel: medium
 
-# --- Alternative: Latest available OpenCode Go models ---
-# default  Kimi K2.7 Code      $0.95 / $4.00 / $0.19          code-specific workhorse
+# --- Alternative: Balance cost/capability ---
+# default  Kimi K3.2 Flash     $0.30 / $1.20 / $0.03          new, fast, good for coding
 # smol     MiMo-V2.6-Flash     $0.14 / $0.28 / $0.0028        cheapest capable light turns
-# slow     Qwen3.8 Max         $2.00 / $6.00 / $0.25 / $2.50  latest deep-reasoning flagship
+# slow     Qwen4 Max           $1.50 / $4.50 / $0.25 / $2.50  newer than Qwen3.8 Max
 # modelRoles:
-#   default: opencode-go/kimi-k2.7-code
+#   default: opencode-go/kimi-k3.2-flash
 #   smol: opencode-go/mimo-v2.6-flash
-#   slow: opencode-go/qwen3.8-max
+#   slow: opencode-go/qwen4-max
 # cycleOrder:
 #   - default
 #   - smol
@@ -71,16 +71,3 @@ modelPresets:
 #   - smol
 #   - slow
 
-# --- Alternative C: Results first (best ADEQUATE model for each role) ---
-# default  Kimi K2.7 Code      $0.95 / $4.00 / $0.19          best code-specialised model
-# smol     GLM-5.3             $1.40 / $4.40 / $0.26          fast and capable for short turns
-# slow     Qwen3.8 Max         $2.00 / $6.00 / $0.25 / $2.50  latest deep-reasoning flagship
-# (Qwen3.8 Max in `smol` would be too slow/expensive for quick turns.)
-# modelRoles:
-#   default: opencode-go/kimi-k2.7-code
-#   smol: opencode-go/glm-5.3
-#   slow: opencode-go/qwen3.8-max
-# cycleOrder:
-#   - default
-#   - smol
-#   - slow
