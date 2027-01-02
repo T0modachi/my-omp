@@ -33,6 +33,10 @@
         source = ../config/RULES.md;
         force = true;
       };
+      ".omp/agent/extensions/omp-nvim.ts" = {
+        source = ../config/extensions/omp-nvim.ts;
+        force = true;
+      };
     };
 
     # Model roles overlay (runtime > overlay > project > global > default).
